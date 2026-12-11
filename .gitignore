@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tooling and scratch (not part of the site)
+/.agents/
+/.claude/
+/.impeccable/
+skills-lock.json
+*.tsx-E
+sovadesk_next_js_website_master_prompt_for_antigravity.md

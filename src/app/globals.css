@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
+/* Night Desk (violet): deep indigo-black ground, violet signal, lavender accents. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #0A0818;
+  --surface: #100D26;
+  --raised: #17133A;
+  --line: #2A2552;
+  --line-strong: #3D3678;
+  --ink: #F2F0FF;
+  --muted: #A9A5C9;
+  --faint: #8A85B0;
+  --signal: #6C47FF;
+  --signal-deep: #8466FF;
+  --mint: #A78BFA;
+  --mint-deep: #8F72F5;
+  --amber: #F9A8D4;
+  --crimson: #F0ABFC;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+
+  --color-ground: #0A0818;
+  --color-surface: #100D26;
+  --color-raised: #17133A;
+  --color-line: #2A2552;
+  --color-line-strong: #3D3678;
+  --color-ink: #F2F0FF;
+  --color-muted: #A9A5C9;
+  --color-faint: #8A85B0;
+  --color-signal: #6C47FF;
+  --color-signal-deep: #8466FF;
+  --color-mint: #A78BFA;
+  --color-mint-deep: #8F72F5;
+
+  /* Slate is inverted for the dark ground: low numbers are surfaces, high numbers are text. */
+  --color-slate-50: #17133A;
+  --color-slate-100: #17133A;
+  --color-slate-200: #2A2552;
+  --color-slate-300: #C9C5E6;
+  --color-slate-400: #A9A5C9;
+  --color-slate-500: #9690BC;
+  --color-slate-600: #A9A5C9;
+  --color-slate-700: #C9C5E6;
+  --color-slate-800: #E0DDF5;
+  --color-slate-900: #F2F0FF;
+
+  /* "Emerald" now maps to the violet/lavender family: no green anywhere */
+  --color-emerald-50: #120F33;
+  --color-emerald-100: #1A1548;
+  --color-emerald-200: #2A2262;
+  --color-emerald-300: #A78BFA;
+  --color-emerald-400: #9A7BF8;
+  --color-emerald-500: #8F72F5;
+  --color-emerald-600: #A78BFA;
+  --color-emerald-700: #C4B5FD;
+  --color-emerald-800: #D6CCFE;
+  --color-emerald-900: #E9E4FF;
+
+  /* Medical alert family: fuchsia / pink, still inside the violet palette */
+  --color-red-50: #2A1238;
+  --color-red-100: #3A1850;
+  --color-red-200: #5A2478;
+  --color-red-500: #F0ABFC;
+  --color-red-600: #F0ABFC;
+  --color-red-700: #F5C2FD;
+  --color-amber-50: #2E1230;
+  --color-amber-100: #3B1640;
+  --color-amber-200: #5A2060;
+  --color-amber-600: #F9A8D4;
+  --color-amber-700: #FBCFE8;
+  --color-amber-800: #FCE7F3;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ground);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ground);
+  background-image:
+    radial-gradient(900px 520px at 88% -4%, rgba(108, 71, 255, 0.15), transparent 62%),
+    radial-gradient(700px 520px at -6% 28%, rgba(108, 71, 255, 0.12), transparent 62%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+h3 { letter-spacing: -0.01em; }
+
+h4 {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+p { text-wrap: pretty; }
+
+/* Data text uses the body family with tabular figures: one type system, no monospace costume */
+.font-mono {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+::placeholder { color: #8A85B0; opacity: 1; }
+
+::selection {
+  background-color: rgba(108, 71, 255, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Raised band: flat, no glow */
+.bg-obsidian-mesh { background-color: var(--surface); }
+
+.bg-dark-grid, .bg-light-grid, .grain::before { background-image: none; }
+
+.glass-card-dark {
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+
+.card-elevated-light {
+  background: linear-gradient(180deg, #151137 0%, #100D26 100%);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Buttons ---------- */
+/* Primary action: signal fill, dark text. Class name kept for existing markup. */
+
+.btn-emerald-glow {
+  position: relative;
+  background: var(--signal);
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.btn-emerald-glow:hover { background: var(--signal-deep); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 28px -10px rgba(108, 71, 255, 0.7); }
+.btn-emerald-glow:active { transform: translateY(0); }
+.btn-emerald-glow svg { transition: transform 0.25s var(--ease-out); }
+.btn-emerald-glow:hover svg { transform: translateX(3px); }
+
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.35s var(--ease-out);
+}
+.link-draw:hover { background-size: 100% 1px; }
+
+/* Kept so old markup stays valid: now a plain signal-coloured word, no underline stroke */
+.swash { position: relative; color: var(--mint); }
+.swash::after { content: none; }
+
+/* ---------- Motion ---------- */
+
+/* Scroll reveal (progressive enhancement: only hides once JS has marked it) */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: var(--rv-delay, 0ms);
+  will-change: opacity, transform;
+}
+.rv.rv-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Hero entrance */
+.hero-in {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: hero-in 0.9s var(--ease-out) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes hero-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* Slow drift for the phone */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-slow { animation: float-y 7s ease-in-out infinite; }
+
+/* Marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 38s linear infinite; width: max-content; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Card hover lift */
+.lift {
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out),
+    border-color 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .hero-in { opacity: 1; transform: none; animation: none; }
+  .float-slow, .marquee-track { animation: none; }
+}
+
+/* ---------- Misc ---------- */
+
+.bg-whatsapp-dark {
+  background-color: #0A0818;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+input[type="range"].clinical-slider-dark {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+input[type="range"].clinical-slider-dark::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 3px solid var(--signal);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out);
+}
+input[type="range"].clinical-slider-dark::-webkit-slider-thumb:hover { transform: scale(1.1); }
+input[type="range"].clinical-slider-dark::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 3px solid var(--signal);
+  cursor: pointer;
 }
